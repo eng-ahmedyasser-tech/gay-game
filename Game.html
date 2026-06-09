@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Runaway Button Game</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:#F7F8FC;
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+}
+
+#question{
+    position:absolute;
+    top:15%;
+    width:100%;
+    text-align:center;
+    font-size:60px;
+    color:#1F2937;
+}
+#p{
+    font-size:300px;
+}
+
+button{
+    position:fixed;
+    padding:30px 60px;
+    font-size:50px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.15s ease;
+}
+
+#btn1{
+    background:#8886b0;
+}
+
+#btn2{
+    background:#6c5ce7;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div id="question">
+    <p id="p">Are you gay?</p>
+</div>
+
+<button id="btn1" onclick="show_win()">No I'm not gay</button>
+<button id="btn2" onclick="show_lose()">Yes I'm gay</button>
+
+<script>
+    function show_lose(){
+        alert("I knew that 😆")
+    }
+    function show_win(){
+        alert("Ok you win ")
+    }
+const btn1 = document.getElementById("btn1");
+
+function moveButton(btn){
+    const padding = 120;
+
+    const x = Math.random() * (window.innerWidth - padding);
+    const y = Math.random() * (window.innerHeight - padding);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+moveButton(btn1);
+
+btn1.addEventListener("mouseenter", () => moveButton(btn1));
+btn1.addEventListener("touchstart", () => moveButton(btn1));
+</script>
+
+</body>
+</html>
